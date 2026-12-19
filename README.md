@@ -1,11 +1,36 @@
-# Linguix
+<div align="center">
 
 <img src="assets/linguix.png" width="96" alt="Linguix logo">
 
-A small translator and English-learning helper for Windows, built for reading English books, watching movies and preparing for TOEFL / IELTS.
+# Linguix
 
-- **Size:** about 280 KB for the `.exe`, plus a 16 MB offline dictionary. Nothing to install, because it uses the .NET Framework and the OCR and speech features that come with Windows.
-- **Memory:** about 3–7 MB while it waits in the tray. A frosted-glass window appears only when you need it.
+**Translate anything on your screen without leaving your book or movie.**
+
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
+![C#](https://img.shields.io/badge/C%23-.NET%20Framework%204-7C3AED)
+![Size](https://img.shields.io/badge/app%20size-280%20KB-22C55E)
+![No dependencies](https://img.shields.io/badge/installs-none-F59E0B)
+
+[Get started](#get-started) · [Features](#features) · [Shortcuts](#shortcuts) · [Offline data](#offline-dictionary-data-and-licences)
+
+<img src="docs/hero.png" width="860" alt="Linguix window">
+
+</div>
+
+Linguix waits in the tray. Select text in any app, press **F10**, and a glass window opens with the translation, pronunciation, examples and synonyms. It was built for reading English books, watching movies and preparing for TOEFL or IELTS.
+
+| | |
+|---|---|
+| 🌍 **Auto-detect** | English to your language, and any other language to English |
+| 🎬 **Reads the screen** | Drag a box around subtitles or text in a picture |
+| 🔊 **Pronunciation** | US and UK voices, slow mode, and practice with your microphone |
+| 🧠 **Flashcards** | Words you look up are saved and come back for review |
+| ✈️ **Offline dictionary** | 125,000 English words, with Dari/Persian and Pashto translations |
+| 🪶 **Light** | About 3–7 MB of memory while it waits |
+
+| Whole sentences | Flashcard review |
+|:---:|:---:|
+| <img src="docs/sentence.png" alt="Whole sentences"> | <img src="docs/review.png" alt="Flashcard review"> |
 
 ## Get started
 
@@ -90,6 +115,18 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1                 # build
 - **[Open English WordNet 2024](https://en-word.net)** (CC BY 4.0)
 - **[ipa-dict](https://github.com/open-dict-data/ipa-dict)** en_US / en_UK (MIT)
 
+## More small Windows apps
+
+- [Glass Notes](https://github.com/MohAsef-Qayumi/glass-notes): sticky notes and daily goals
+- [Quick Finder](https://github.com/MohAsef-Qayumi/quick-finder): Spotlight-style search
+- [Pulse](https://github.com/MohAsef-Qayumi/pulse): system monitor
+
 ---
 
-Designed & developed by Mohammad Asef
+<div align="center">
+
+Designed & developed by **[Mohammad Asef](https://github.com/MohAsef-Qayumi)**
+
+<sub>Screenshots use sample content.</sub>
+
+</div>
