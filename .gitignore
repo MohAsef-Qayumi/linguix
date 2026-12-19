@@ -1,0 +1,7 @@
+# built by the build script
+*.exe
+__pycache__/
+
+# personal: your saved words and settings
+vocab.tsv
+settings.ini
