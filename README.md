@@ -10,6 +10,7 @@
 ![C#](https://img.shields.io/badge/C%23-.NET%20Framework%204-7C3AED)
 ![Size](https://img.shields.io/badge/app%20size-280%20KB-22C55E)
 ![No dependencies](https://img.shields.io/badge/installs-none-F59E0B)
+[![MIT license](https://img.shields.io/badge/license-MIT-2563EB)](LICENSE)
 
 [Get started](#get-started) · [Features](#features) · [Shortcuts](#shortcuts) · [Offline data](#offline-dictionary-data-and-licences)
 
@@ -106,14 +107,32 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1                 # build
 | `src/SelfTest.cs` | self-test mode |
 | `src/Offline.cs` | offline dictionary lookups |
 | `tools/build-dict.py` | builds `linguix-dict.dat` from the free data sources below |
+| `tests/run-tests.ps1` | offline tests for the dictionary, flashcards and error messages |
 | `tools/make-icon.py` | builds the icon files in `assets/` from `assets/linguix-source.png` (needs Python + Pillow) |
 
 ## Offline dictionary data and licences
 
 `linguix-dict.dat` is built with `python tools/build-dict.py <folder>` from:
-- **Wiktionary** Persian and Pashto entries, via [kaikki.org](https://kaikki.org) (CC BY-SA 3.0 / GFDL)
+- **Wiktionary** Persian and Pashto entries, via [kaikki.org](https://kaikki.org) (CC BY-SA 4.0 / GFDL)
 - **[Open English WordNet 2024](https://en-word.net)** (CC BY 4.0)
 - **[ipa-dict](https://github.com/open-dict-data/ipa-dict)** en_US / en_UK (MIT)
+
+## Privacy
+
+Linguix has no account, analytics or tracking. While you're online it does send what you look up to other services:
+
+- **Google Translate** gets the text you translate, and the text you play aloud.
+- **[dictionaryapi.dev](https://dictionaryapi.dev)** and **[Tatoeba](https://tatoeba.org)** get single English words, for pronunciation and example sentences.
+
+Don't translate confidential text while you're online. Screen text recognition, pronunciation practice and the offline dictionary run on your PC. Saved words stay in `vocab.tsv` next to the app.
+
+Linguix uses Google's public web endpoints, not the paid API. They come with no guarantee, and Google may limit requests. When that happens, Linguix falls back to the offline dictionary.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to build, report a bug or send a change. Published builds are on the [Releases](https://github.com/MohAsef-Qayumi/linguix/releases) page.
+
+The code is under the [MIT License](LICENSE). The dictionary file `linguix-dict.dat` has its own terms: see [DATA-LICENSE.md](DATA-LICENSE.md).
 
 ## More small Windows apps
 

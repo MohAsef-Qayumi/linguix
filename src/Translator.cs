@@ -24,6 +24,7 @@ namespace Linguix
         public string Error;
         public bool Detected;          // language was found by auto-detect
         public bool NetworkError;      // the online service could not be reached
+        public int HttpStatus;         // error code the service answered with, 0 = no answer
         public bool Offline;           // answered from the built-in offline dictionary
         public string Note;            // extra line for the status bar
         public bool IsDictionaryWord { get { return DictLines.Count > 0 || Definitions.Count > 0; } }
@@ -78,9 +79,17 @@ namespace Linguix
             // no internet: use the built-in dictionary (single words and short phrases)
             var offline = OfflineDict.Translate(text, target);
             if (offline != null) return offline;
-            if (OfflineDict.Available)
-                r.Error = "No internet. Offline, Linguix knows single words and short phrases \u2014 try one word.";
+            r.Error = ConnectionError(r.HttpStatus, OfflineDict.Available);
             return r;
+        }
+
+        // httpStatus: 0 = no answer at all; otherwise the service answered with an error (429 = too many requests)
+        public static string ConnectionError(int httpStatus, bool hasDictionary)
+        {
+            string problem = httpStatus == 0 ? "No internet."
+                           : httpStatus == 429 ? "The translation service is limiting requests. Try again later."
+                           : "The translation service returned an error (" + httpStatus + ").";
+            return problem + (hasDictionary ? " Offline, Linguix knows single words and short phrases \u2014 try one word." : "");
         }
 
         static TranslationResult TranslateOnline(string text, string target, bool toEnglish, bool auto)
@@ -194,9 +203,11 @@ namespace Linguix
                 lock (cache) { if (cache.Count > 300) cache.Clear(); cache[key] = r; }
                 r = Copy(r);
             }
-            catch (WebException)
+            catch (WebException ex)
             {
-                r.Error = "No connection to the translation service. Check your internet.";
+                var http = ex.Response as HttpWebResponse;
+                if (http != null) { r.HttpStatus = (int)http.StatusCode; http.Close(); }
+                r.Error = ConnectionError(r.HttpStatus, false);
                 r.NetworkError = true;
             }
             catch (Exception ex)
